@@ -1,6 +1,6 @@
 # Kwanzaa Bingo Caller
 
-A self-contained, mobile-friendly web caller app designed to run Kwanzaa Bingo game nights alongside the 25 illustrated printable player cards (`kwanzaa_bingo_illustrated_25_cards_corrected.pdf`).
+A self-contained, mobile-friendly web caller app designed to run Kwanzaa Bingo game nights alongside the 25 illustrated printable player cards ([`kwanzaa_bingo_illustrated_25_cards_corrected.pdf`](kwanzaa_bingo_illustrated_25_cards_corrected.pdf)).
 
 ## Features
 
@@ -18,4 +18,4 @@ Open `index.html` directly in any browser on a phone, tablet, or computer—no b
 
 ## Printable Cards
 
-This caller matches all 25 illustrated player cards (Cards 1–25) and the Caller's Reference Sheet in `kwanzaa_bingo_illustrated_25_cards_corrected.pdf`.
+Print [`kwanzaa_bingo_illustrated_25_cards_corrected.pdf`](kwanzaa_bingo_illustrated_25_cards_corrected.pdf) for all 25 illustrated player cards (Cards 1–25) plus the Caller's Reference Sheet (Page 26).
