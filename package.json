@@ -1,0 +1,16 @@
+{
+  "name": "kwanzaa-bingo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-friendly Kwanzaa Bingo caller app for the 25 illustrated printable Kwanzaa Bingo cards",
+  "scripts": {
+    "check": "node scripts/check-html.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run check && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

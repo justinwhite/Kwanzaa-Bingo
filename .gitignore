@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Secrets & environment files (repo is treated as public)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+
+# Test & coverage artifacts
+playwright-report
+test-results
+coverage

@@ -219,10 +219,10 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
       position: relative;
-      min-height: 318px;
-      justify-content: center;
+      height: 396px;
+      justify-content: flex-start;
     }
 
     .hero-card.pop {
@@ -238,7 +238,7 @@
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink-muted);
@@ -256,6 +256,7 @@
     .hero-img-frame {
       width: 210px;
       height: 170px;
+      flex-shrink: 0;
       border-radius: 16px;
       border: 2px solid var(--border);
       background: #FFF8E8;
@@ -292,6 +293,7 @@
       font-size: 0.86rem;
       color: var(--ink-muted);
       font-weight: 600;
+      min-height: 1.25em;
     }
 
     .principle-banner {
@@ -305,6 +307,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 32px;
+      margin-top: auto;
+    }
+
+    .principle-banner.is-empty {
+      visibility: hidden;
     }
 
     /* Primary Draw Button */
@@ -875,7 +883,6 @@
         <div id="heroCard" class="hero-card">
           <div class="call-badge-row">
             <span id="callOrderLabel">Ready for Game 1</span>
-            <span class="rng-tag">CSPRNG · True Random</span>
           </div>
           <div class="hero-img-frame">
             <img id="heroImg" src="" alt="Current Kwanzaa Bingo Square">
@@ -883,7 +890,7 @@
           <h2 id="heroTitle" class="hero-title">HABARI GANI?</h2>
           <div id="heroMeaning" class="hero-meaning">Everyone mark your FREE SPACE!</div>
           <div id="heroPronounce" class="hero-pronounce">Tap below to draw the first square</div>
-          <div id="principleBanner" class="principle-banner" style="display:none;"></div>
+          <div id="principleBanner" class="principle-banner is-empty" aria-hidden="true"></div>
         </div>
 
         <button id="drawBtn" class="draw-btn" type="button">
@@ -1418,7 +1425,9 @@
         heroTitle.textContent = "HABARI GANI?";
         heroMeaning.textContent = "Everyone mark your center FREE SPACE!";
         heroPronounce.textContent = `Playing ${PATTERN_LABELS[state.pattern]} · Tap below to start`;
-        principleBanner.style.display = "none";
+        principleBanner.textContent = "";
+        principleBanner.classList.add("is-empty");
+        principleBanner.setAttribute("aria-hidden", "true");
       } else {
         const currentId = state.called[calledCount - 1];
         const sq = SQUARE_BY_ID[currentId];
@@ -1429,10 +1438,13 @@
         heroMeaning.textContent = sq.meaning;
         heroPronounce.textContent = sq.pronounce ? `(${sq.pronounce})` : "";
         if (sq.day) {
-          principleBanner.style.display = "inline-flex";
           principleBanner.textContent = `Habari Gani? · Day ${sq.day} Principle`;
+          principleBanner.classList.remove("is-empty");
+          principleBanner.removeAttribute("aria-hidden");
         } else {
-          principleBanner.style.display = "none";
+          principleBanner.textContent = "";
+          principleBanner.classList.add("is-empty");
+          principleBanner.setAttribute("aria-hidden", "true");
         }
       }
 
