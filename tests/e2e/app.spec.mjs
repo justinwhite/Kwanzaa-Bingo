@@ -110,4 +110,51 @@ test.describe("Kwanzaa Bingo Caller E2E", () => {
     await expect(page.locator("#gameBadge")).toHaveText("Game 1");
     await expect(page.locator("#historyCount")).toHaveText("(0)");
   });
+
+  test("omits CSPRNG badge and keeps hero card height and Draw button position stable across all 24 calls", async ({ page }) => {
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 }
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      await page.evaluate(() => localStorage.clear());
+      await page.reload();
+
+      await expect(page.locator("#heroCard")).not.toContainText("CSPRNG");
+      await expect(page.locator("#heroCard")).not.toContainText("True Random");
+
+      const measure = () =>
+        page.evaluate(() => {
+          const card = document.getElementById("heroCard");
+          const drawBtn = document.getElementById("drawBtn");
+          return {
+            cardHeight: card.offsetHeight,
+            cardScrollHeight: card.scrollHeight,
+            cardClientHeight: card.clientHeight,
+            drawBtnTop: drawBtn.getBoundingClientRect().top
+          };
+        });
+
+      const initial = await measure();
+      expect(initial.cardScrollHeight, `Initial heroCard overflow at ${viewport.width}px`).toBeLessThanOrEqual(
+        initial.cardClientHeight + 1
+      );
+
+      for (let i = 0; i < 24; i++) {
+        await page.locator("#drawBtn").click();
+        const current = await measure();
+        expect(current.cardHeight, `heroCard height shifted on call #${i + 1} at ${viewport.width}px`).toBe(
+          initial.cardHeight
+        );
+        expect(current.drawBtnTop, `drawBtn Y shifted on call #${i + 1} at ${viewport.width}px`).toBe(
+          initial.drawBtnTop
+        );
+        expect(
+          current.cardScrollHeight,
+          `heroCard content overflowed on call #${i + 1} at ${viewport.width}px`
+        ).toBeLessThanOrEqual(current.cardClientHeight + 1);
+      }
+    }
+  });
 });
